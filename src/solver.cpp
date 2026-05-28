@@ -13,6 +13,7 @@ public:
 
     SolveResult run() {
         const bool sat = search();
+        stats_.propagations = (literal_checks_ + 63) / 64;
         return SolveResult{sat, sat ? assignment_ : std::vector<std::int8_t>{}, stats_};
     }
 
@@ -50,7 +51,7 @@ private:
                 int unit_literal = 0;
 
                 for (const int literal : clause.literals) {
-                    ++stats_.propagations;
+                    ++literal_checks_;
                     const std::int8_t value = assignment_[static_cast<std::size_t>(std::abs(literal))];
                     if ((literal > 0 && value == 1) || (literal < 0 && value == -1)) {
                         satisfied = true;
@@ -188,6 +189,7 @@ private:
     std::vector<std::int8_t> assignment_;
     std::vector<int> trail_;
     SolverStats stats_;
+    std::uint64_t literal_checks_ = 0;
 };
 
 }

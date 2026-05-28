@@ -21,7 +21,7 @@ target_compile_features(dpll PUBLIC cxx_std_20)
 if(MSVC)
     target_compile_options(dpll PRIVATE /W4 /permissive-)
 else()
-    target_compile_options(dpll PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(dpll PRIVATE -Wall -Wextra -Wpedantic $<$<CONFIG:Release>:-O2>)
 endif()
 
 add_executable(dpll_solve apps/solve.cpp)
