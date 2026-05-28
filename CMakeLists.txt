@@ -12,6 +12,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(dpll STATIC
     src/dimacs.cpp
+    src/solver.cpp
     src/version.cpp
 )
 target_include_directories(dpll PUBLIC "${PROJECT_SOURCE_DIR}/include")
